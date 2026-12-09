@@ -1,0 +1,443 @@
+
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+
+  <title>Page Title — Documentation</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png"
+    href="https://cdn.jsdelivr.net/gh/imrashmi/dev-assests@main/Assets/Logo/developer-logo/rrsmedialogo.png">
+
+  <!-- GLOBAL DESIGN SYSTEM -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/imrashmi/dev-assests@main/Assets/global/style.css">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <!-- TAILWIND CSS (optional utility styling) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: '#123B56',
+            ieeeBlue: '#1479A8',
+            gold: '#D6A64A',
+            sky: '#DCF0FA',
+            muted: '#7D8C99',
+            pale: '#F6F9FB',
+            roseBrand: '#E83E5B',
+            deepTeal: '#174A66'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- PAGE-SPECIFIC LOGO AND ACCESSIBILITY STYLES -->
+  <style>
+    .brand__logo,
+    .hero__logo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Default light-mode logo */
+    .logo--dark {
+      display: none;
+    }
+
+    /* Dark-mode logo switching */
+    html[data-theme="dark"] .logo--light {
+      display: none;
+    }
+
+    html[data-theme="dark"] .logo--dark {
+      display: block;
+    }
+
+    /* Sidebar logo */
+    .brand__logo-wrap {
+      display: grid;
+      place-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      padding: 3px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--ds-surface-2);
+    }
+
+    /* Hero logo */
+    .hero__logo-wrap {
+      display: grid;
+      place-items: center;
+      flex: 0 0 58px;
+      width: 58px;
+      height: 58px;
+      padding: 5px;
+      overflow: hidden;
+      border: 1px solid var(--ds-border);
+      border-radius: 15px;
+      background: var(--ds-surface-2);
+    }
+
+    /* Both logos are clickable */
+    .brand__logo-wrap,
+    .hero__logo-wrap {
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Keyboard accessibility */
+    .brand__logo-wrap:focus-visible,
+    .hero__logo-wrap:focus-visible {
+      outline: 3px solid var(--ds-accent, #1479A8);
+      outline-offset: 3px;
+    }
+
+    /* Responsive hero logo */
+    @media (max-width: 600px) {
+      .hero__logo-wrap {
+        flex-basis: 46px;
+        width: 46px;
+        height: 46px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="docs-shell">
+
+    <!-- ======================================
+         SIDEBAR
+    ======================================= -->
+    <aside class="sidebar">
+
+      <!-- CLICKABLE SIDEBAR BRAND -->
+      <a class="brand"
+         href="/public/guides/"
+         aria-label="Browse all guides">
+
+        <span class="brand__logo-wrap">
+
+          <img
+            class="brand__logo logo--light"
+            src="https://cdn.jsdelivr.net/gh/imrashmi/dev-assests@main/Assets/global/logo.png"
+            alt="">
+
+          <img
+            class="brand__logo logo--dark"
+            src="https://cdn.jsdelivr.net/gh/imrashmi/dev-assests@main/Assets/global/logo_dark.png"
+            alt="">
+
+        </span>
+
+        <span>
+          <strong>Project Name</strong>
+          <small>Documentation</small>
+        </span>
+
+      </a>
+
+
+      <!-- PAGE SEARCH -->
+      <label class="search-label" for="doc-search">
+        Search this guide
+      </label>
+
+      <input
+        class="search-input"
+        id="doc-search"
+        type="search"
+        placeholder="Search sections…">
+
+
+      <!-- TABLE OF CONTENTS -->
+      <nav class="toc" aria-label="Table of contents">
+
+        <a href="#section-one">
+          <span>01</span>
+          Section one
+        </a>
+
+        <a href="#section-two">
+          <span>02</span>
+          Section two
+        </a>
+
+        <a href="#section-three">
+          <span>03</span>
+          Section three
+        </a>
+
+      </nav>
+
+    </aside>
+
+
+    <!-- ======================================
+         MAIN DOCUMENTATION
+    ======================================= -->
+    <main class="docs-main" id="top">
+
+
+      <!-- ======================================
+           HERO HEADER
+      ======================================= -->
+      <header class="hero">
+
+        <div class="hero__identity">
+
+          <!-- CLICKABLE HERO LOGO -->
+          <a class="hero__logo-wrap"
+             href="/public/guides/"
+             aria-label="Browse all guides">
+
+            <img
+              class="hero__logo logo--light"
+              src="https://cdn.jsdelivr.net/gh/imrashmi/dev-assests@main/Assets/global/logo.png"
+              alt="">
+
+            <img
+              class="hero__logo logo--dark"
+              src="https://cdn.jsdelivr.net/gh/imrashmi/dev-assests@main/Assets/global/logo_dark.png"
+              alt="">
+
+          </a>
+
+          <div>
+            <p class="eyebrow">Documentation category</p>
+
+            <h1>Page Title</h1>
+
+            <p>Short page description goes here.</p>
+          </div>
+
+        </div>
+
+
+        <!-- HEADER ACTIONS -->
+        <div class="hero__actions">
+
+          <!-- Theme toggle: handled by global app.js -->
+          <button
+            class="button"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch between light and dark themes"
+            title="Switch theme">
+
+            <i class="fa-solid fa-circle-half-stroke"
+               aria-hidden="true"></i>
+
+          </button>
+
+
+          <!-- Print / Save as PDF -->
+          <button
+            class="button"
+            type="button"
+            onclick="window.print()"
+            aria-label="Print documentation"
+            title="Print / Save PDF">
+
+            <i class="fa-solid fa-print"
+               aria-hidden="true"></i>
+
+          </button>
+
+
+          <!-- Help page -->
+          <a
+            class="button"
+            href="help-with-docs.php"
+            aria-label="Help with documentation"
+            title="Help">
+
+            <i class="fa-solid fa-circle-question"
+               aria-hidden="true"></i>
+
+          </a>
+
+        </div>
+
+      </header>
+
+
+      <!-- ======================================
+           DOCUMENT CONTENT
+      ======================================= -->
+      <div class="doc-content">
+
+
+        <!-- SECTION 01 -->
+        <section class="doc-section" id="section-one">
+
+          <span class="status">Overview</span>
+
+          <h2>01. Section title</h2>
+
+          <p class="section-lead">
+            Add an introductory summary here.
+          </p>
+
+
+          <!-- INFORMATION GRID -->
+          <div class="info-grid">
+
+            <div class="info-tile">
+              <span>Package</span>
+              <strong>Version 1.0</strong>
+            </div>
+
+            <div class="info-tile">
+              <span>Category</span>
+              <strong>Documentation</strong>
+            </div>
+
+          </div>
+
+
+          <!-- INFORMATION CALLOUT -->
+          <div class="callout callout--info">
+            Use callouts for important notes and instructions.
+          </div>
+
+
+          <!-- CODE EXAMPLE -->
+          <div class="code-card">
+
+            <div class="code-card__head">
+
+              <strong>Command example</strong>
+
+              <button
+                class="copy-button"
+                type="button">
+
+                <i class="fa-regular fa-copy"
+                   aria-hidden="true"></i>
+                Copy
+
+              </button>
+
+            </div>
+
+            <pre><code>echo "Your command here"</code></pre>
+
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 02 -->
+        <section class="doc-section" id="section-two">
+
+          <span class="status">Configuration</span>
+
+          <h2>02. Another section</h2>
+
+          <p class="section-lead">
+            Explain the configuration and implementation here.
+          </p>
+
+          <div class="callout callout--info">
+            Add relevant documentation and examples.
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 03 -->
+        <section class="doc-section" id="section-three">
+
+          <span class="status">Reference</span>
+
+          <h2>03. Reference section</h2>
+
+          <p>
+            Use tables, lists, code cards, information tiles
+            and callouts from the shared design system.
+          </p>
+
+        </section>
+
+
+      </div>
+
+
+      <!-- ======================================
+           FOOTER
+      ======================================= -->
+      <footer class="site-footer">
+
+        <div>
+          <strong>Project Name</strong>
+
+          <p>
+            Documentation footer text.
+          </p>
+        </div>
+
+        <span>Shared design system</span>
+
+      </footer>
+
+    </main>
+
+  </div>
+
+
+  <!-- ======================================
+       THEME SYNCHRONIZATION
+       data-theme <-> Tailwind .dark
+  ======================================= -->
+  <script>
+    (() => {
+
+      const root = document.documentElement;
+
+      const syncThemeClass = () => {
+        root.classList.toggle(
+          'dark',
+          root.dataset.theme === 'dark'
+        );
+      };
+
+      syncThemeClass();
+
+      new MutationObserver(syncThemeClass).observe(root, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+      });
+
+    })();
+  </script>
+
+
+  <!-- ======================================
+       GLOBAL JAVASCRIPT
+       Theme, persistence and shared interactions
+  ======================================= -->
+  <script
+    src="https://cdn.jsdelivr.net/gh/imrashmi/dev-assests@main/Assets/global/app.js"
+    defer>
+  </script>
+
+</body>
+</html>
